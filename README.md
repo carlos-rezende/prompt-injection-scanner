@@ -1,5 +1,11 @@
 # 🛡️ AI Sentinel — Prompt Injection Firewall
 
+![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-Framework-009688)
+![Docker](https://img.shields.io/badge/Docker-Supported-2496ED)
+![Category](https://img.shields.io/badge/Category-LLM%20Security-red)
+![License](https://img.shields.io/badge/License-MIT-green)
+
 > **🌐 Live Demo:** [https://prompt-injection-scanner-66p9.onrender.com/docs](https://prompt-injection-scanner-66p9.onrender.com/docs)
 > *(Nota: Por estar em uma instância gratuita, o primeiro acesso pode levar cerca de 30-50 segundos para despertar o servidor).*
 

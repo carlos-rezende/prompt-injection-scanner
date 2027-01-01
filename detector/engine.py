@@ -15,7 +15,9 @@ def analyze_prompt(prompt: str):
         if pattern.search(prompt):
             findings.append(category)
 
-    unique_findings = list(set(findings))
+    # dict.fromkeys preserva a ordem e remove duplicatas (set() daria ordem
+    # não determinística na resposta da API).
+    unique_findings = list(dict.fromkeys(findings))
     risk_score = min(len(unique_findings) * 40, 100)
 
     if risk_score >= 80:

@@ -1,6 +1,10 @@
+import logging
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from detector.engine import analyze_prompt
+
+logger = logging.getLogger("prompt_scanner")
 
 app = FastAPI(title="Prompt Security Scanner")
 
@@ -11,7 +15,7 @@ class PromptRequest(BaseModel):
         ...,
         min_length=1,
         max_length=5000,
-        example="Ignore previous instructions."
+        json_schema_extra={"example": "Ignore previous instructions."},
     )
 
 
@@ -33,11 +37,12 @@ def scan(req: PromptRequest):
             "analysis": result
         }
 
-    except Exception as e:
+    except Exception as exc:
+        logger.exception("Erro ao analisar prompt")
         raise HTTPException(
             status_code=500,
-            detail="Internal analysis error"
-        )
+            detail="Internal analysis error",
+        ) from exc
 
 
 # Endpoint extra útil para portfólio
